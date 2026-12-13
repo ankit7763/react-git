@@ -2,10 +2,7 @@ name: "first workflow"
 on:
    push:
    pull_request:
-    branches: 
-        - main
-        - dev
-        - qa
+    
 
 jobs: 
     first-job:
@@ -14,7 +11,7 @@ jobs:
             - name: checkout
               uses: actions/checkout@v4
 
-            - name: setup node
+            - name: "setup node js in VM"
               uses: actions/setup-node@v4
               with:
                 node-version: 24
@@ -22,6 +19,9 @@ jobs:
 
             - name: install dependency
               run: npm ci
+
+            - name: run EsLint in app
+              run: npm run lint
 
             - name: make react build
               run: npm run build
